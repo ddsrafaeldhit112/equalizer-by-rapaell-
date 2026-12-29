@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Equalizer By Rapael</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#351707,#090909 65%);color:white;font-family:Arial,sans-serif;min-height:100vh}
+main{max-width:520px;margin:auto;padding:24px 17px}
+header{text-align:center;padding:20px 0}
+.logo{font-size:36px;font-weight:900;color:#ff7a00;letter-spacing:2px;text-shadow:0 0 22px #ff7a0088}
+.by{font-size:18px;font-weight:bold;letter-spacing:5px}
+.project{color:#aaa;font-size:11px;letter-spacing:4px;margin-top:14px}
+.sub{color:#ff7a00;font-size:11px;letter-spacing:2px;margin-top:7px}
+.visual{height:160px;border:1px solid #65300e;border-radius:20px;background:linear-gradient(135deg,#251006,#101010,#351707);display:grid;place-items:center;margin:12px 0 20px;box-shadow:0 0 35px #ff7a0022;overflow:hidden}
+.visual strong{font-size:25px;color:#ff7a00;letter-spacing:5px;text-shadow:0 0 20px #ff7a00}
+.visual small{display:block;text-align:center;color:#aaa;letter-spacing:3px;margin-top:12px}
+.panel{background:#171717;border:1px solid #303030;border-radius:18px;padding:18px;margin:15px 0}
+.eq{display:flex;justify-content:space-around;gap:15px}
+.band{width:50%;background:#101010;border-radius:15px;padding:17px 8px;text-align:center}
+.band h3{font-size:13px;letter-spacing:2px}
+.db{font-size:25px;font-weight:bold;color:#ff7a00;margin:12px}
+input[type=range]{accent-color:#ff7a00}
+.vertical{height:175px;width:100%;writing-mode:vertical-lr;direction:rtl;touch-action:pan-y}
+button,.pick{display:block;width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#ff7a00;color:#111;font-weight:bold;text-align:center;cursor:pointer}
+.secondary{background:#292929;color:white}
+input[type=file]{display:none}
+.preset{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preset button{background:#292929;color:white}
+audio,video{width:100%;margin-top:15px;display:none}
+.info{text-align:center;color:#999;font-size:12px;margin:12px 0}
+footer{text-align:center;color:#777;font-size:11px;letter-spacing:2px;margin:25px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">EQUALIZER</div>
+<div class="by">BY RAPAEL</div>
+<div class="project">KALI PROJECT</div>
+<div class="sub">BASS BOOSTER & EQ</div>
+</header>
+<div class="visual" id="visual">
+<div><strong id="visualText">〰 BASS EQ 〰</strong><small>FEEL THE FREQUENCY</small></div>
+</div>
+<section class="panel">
+<div class="eq">
+<div class="band">
+<h3>LOW (BASS)</h3>
+<div class="db" id="bv">0 dB</div>
+<input class="vertical" id="bass" type="range" min="-20" max="20" value="0">
+</div>
+<div class="band">
+<h3>MID</h3>
+<div class="db" id="mv">0 dB</div>
+<input class="vertical" id="mid" type="range" min="-20" max="20" value="0">
+</div>
+</div>
+</section>
+<section class="panel">
+<h3>PILIH MEDIA</h3>
+<label class="pick" for="af">♫ PILIH AUDIO MP3</label>
+<input id="af" type="file" accept="audio/*">
+<label class="pick" for="vf">▶ PILIH VIDEO MP4</label>
+<input id="vf" type="file" accept="video/*">
+<div class="info" id="filename">Belum ada file dipilih</div>
+<audio id="audio" controls></audio>
+<video id="video" controls playsinline></video>
+<div class="info" id="status">Pilih file untuk memulai.</div>
+</section>
+<section class="panel">
+<h3>PRESET EQUALIZER</h3>
+<div class="preset">
+<button data-b="0" data-m="0">NORMAL</button>
+<button data-b="12" data-m="3">BASS BOOST</button>
+<button data-b="18" data-m="-2">DEEP BASS</button>
+<button data-b="2" data-m="10">VOCAL</button>
+</div>
+</section>
+<button id="reset" class="secondary">RESET EQUALIZER</button>
+<button id="share">SHARE WEBSITE</button>
+<footer>EQUALIZER BY RAPAEL · KALI PROJECT</footer>
+</main>
+<script>
+const bass=document.getElementById('bass'),mid=document.getElementById('mid');
+const audio=document.getElementById('audio'),video=document.getElementById('video');
+let ctx=null,low=null,middle=null,active=null,nodes=new WeakMap();
+function show(){
+let b=+bass.value,m=+mid.value;
+document.getElementById('bv').textContent=(b>0?'+':'')+b+' dB';
+document.getElementById('mv').textContent=(m>0?'+':'')+m+' dB';
+document.getElementById('visual').style.boxShadow='0 0 '+(20+Math.abs(b)*2)+'px #ff7a0055';
+document.getElementById('visualText').textContent=Math.abs(b)+Math.abs(m)>30?'BASS POWER ACTIVE':'〰 BASS EQ 〰';
+if(ctx){low.gain.setTargetAtTime(b,ctx.currentTime,.03);middle.gain.setTargetAtTime(m,ctx.currentTime,.03)}
+}
+bass.oninput=mid.oninput=show;
+function setup(el){
+const C=window.AudioContext||window.webkitAudioContext;
+if(!C){document.getElementById('status').textContent='Browser tidak mendukung audio EQ.';return}
+if(!ctx){
+ctx=new C();
+low=ctx.createBiquadFilter();low.type='lowshelf';low.frequency.value=150;
+middle=ctx.createBiquadFilter();middle.type='peaking';middle.frequency.value=1000;middle.Q.value=.8;
+low.connect(middle);middle.connect(ctx.destination);
+}
+if(!nodes.has(el)){
+try{const src=ctx.createMediaElementSource(el);src.connect(low);nodes.set(el,true)}
+catch(e){document.getElementById('status').textContent='EQ tidak dapat diaktifkan untuk media ini.';return}
+}
+active=el;ctx.resume();show();
+document.getElementById('status').textContent='Equalizer aktif saat media diputar.';
+}
+function load(input,el,other){
+const f=input.files[0];if(!f)return;
+other.pause();other.style.display='none';other.removeAttribute('src');other.load();
+el.pause();el.src=URL.createObjectURL(f);el.style.display='block';
+document.getElementById('filename').textContent=f.name;
+document.getElementById('status').textContent='File siap. Tekan Play.';
+el.onplay=()=>setup(el);
+}
+document.getElementById('af').onchange=e=>load(e.target,audio,video);
+document.getElementById('vf').onchange=e=>load(e.target,video,audio);
+document.querySelectorAll('.preset button').forEach(btn=>btn.onclick=()=>{
+bass.value=btn.dataset.b;mid.value=btn.dataset.m;show();
+});
+document.getElementById('reset').onclick=()=>{bass.value=mid.value=0;show()};
+document.getElementById('share').onclick=async()=>{
+if(navigator.share){try{await navigator.share({title:'Equalizer By Rapael',text:'BASS BOOSTER & EQ - KALI PROJECT'})}catch(e){}}
+else alert('Gunakan fitur screenshot HP untuk membagikan tampilan.');
+};
+show();
+</script>
+</body>
+</html>
