@@ -1,496 +1,194 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EQUALIZER BY RAPAEL - KALI PROJECT</title>
+<section id="yt-music">
+  <h2>🎵 YOUTUBE MUSIC SEARCH</h2>
+  <p>Cari dan putar musik langsung dari YouTube.</p>
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:12px;background:#08090c;color:white;
- font-family:Arial,sans-serif;
-}
-header{text-align:center;margin:18px 0 25px}
-header h1{color:#ff8918;font-size:23px;letter-spacing:2px;margin:0}
-header p{font-size:10px;letter-spacing:3px;color:#888}
-.section{
- max-width:950px;margin:20px auto;padding:15px;
- background:#191a1e;border:1px solid #444;border-radius:9px;
- box-shadow:0 8px 20px #000;
-}
-.section h2{font-size:14px;color:#ff941c}
-input[type=file]{width:100%;color:#aaa}
-audio{width:100%;margin-top:12px}
-button{
- background:#292929;color:white;border:1px solid #666;
- border-radius:4px;padding:7px 10px;cursor:pointer;
- font-size:9px;
-}
-button.active{background:#ff8918;color:#111}
+  <div class="yt-search">
+    <input id="ytQuery" type="search"
+      placeholder="Cari judul lagu atau penyanyi...">
+    <button onclick="searchYouTube()">CARI</button>
+  </div>
 
-/* LUXSONA MIXER */
-.mixer-scroll{max-width:950px;margin:auto;overflow-x:auto;padding:8px}
-.mixer{
- min-width:660px;padding:10px;
- border:9px solid #ed8614;border-radius:16px;
- background:linear-gradient(135deg,#292929,#080808);
- box-shadow:0 15px 25px #000,0 0 0 3px #713c0c;
-}
-.port-row{
- display:grid;grid-template-columns:repeat(6,1fr);
- gap:3px;background:#111;padding:6px;border:1px solid #555;
-}
-.port-group{text-align:center;border-right:1px solid #555}
-.port-group b{display:block;background:#ddd;color:#111;font-size:9px;padding:3px}
-.port{
- display:inline-block;width:24px;height:24px;margin:5px 1px;
- border-radius:50%;border:3px solid #777;
- background:radial-gradient(circle,#050505 35%,#555 42%,#111 65%);
-}
-.port-group small{display:block;color:#aaa;font-size:7px}
-.mixer-board{
- display:grid;grid-template-columns:repeat(4,1fr) 1.1fr 1.4fr;
- gap:4px;padding:8px 4px;margin-top:7px;
- background:#101010;border:1px solid #555;
-}
-.strip,.master-strip{
- min-width:0;text-align:center;padding:5px 3px;
- background:linear-gradient(90deg,#111,#292929,#101010);
- border-right:1px solid #73562c;
-}
-.strip-title{font-size:10px;color:#ffb14e;border-bottom:1px solid #555;padding:6px 0}
-.knob-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 2px;margin:9px 0}
-.knob-control{font-size:7px;color:#bbb;text-align:center}
-.knob{
- width:30px;height:30px;border-radius:50%;margin:4px auto;
- background:radial-gradient(circle at 35% 25%,#777,#333 45%,#090909 75%);
- border:3px solid #090909;box-shadow:0 0 0 2px #80622b,inset 0 1px 4px #aaa;
- position:relative;
-}
-.knob:after{
- content:"";position:absolute;top:1px;left:10px;
- width:3px;height:9px;background:white;
-}
-.knob-control input{width:95%;height:12px;accent-color:#ff941c}
-.fader{
- height:125px;width:40px;margin:8px auto;
- background:#080808;border:1px solid #777;
- display:flex;justify-content:center;align-items:center;
-}
-.fader input{
- height:115px;width:100%;writing-mode:vertical-lr;
- direction:rtl;accent-color:#e5b62b;
-}
-.master-screen{
- background:#030303;color:#a8ff85;padding:10px;
- font-family:monospace;font-size:17px;
- border:2px solid #555;margin:9px 0;
- text-shadow:0 0 7px #5f5;
-}
-.master-strip>input{width:90%;accent-color:#ff941c}
-.master-faders{display:flex;justify-content:space-around}
-.master-faders input{
- height:100px;width:25px;writing-mode:vertical-lr;
- direction:rtl;accent-color:#e0ae28;
-}
-.mixer-brand{text-align:right;padding:8px;color:#ddd;font-style:italic;font-weight:bold}
+  <div id="ytStatus"></div>
+  <div id="ytResults"></div>
 
-/* AUDIO DLLMS RACK */
-.dllms-section{max-width:950px;margin:35px auto}
-.dllms-title{
- text-align:center;color:#ff941c;font-size:17px;
- letter-spacing:2px;margin:20px 0;
-}
-.rack-scroll{overflow-x:auto;padding:20px 10px 35px}
-.rack{
- min-width:720px;position:relative;
- padding:15px 13px 12px;
- border:2px solid #858585;border-radius:7px;
- background:linear-gradient(180deg,#555b63 0%,#282d35 9%,#11141a 45%,#252a31 94%,#080a0d 100%);
- box-shadow:0 10px 0 #08090c,0 20px 25px #000,
- inset 0 2px 4px #aaa,inset 0 -5px 8px #000;
- transform:perspective(1000px) rotateX(2deg);
-}
-.rack:before{
- content:"";position:absolute;left:0;right:0;top:-9px;height:9px;
- background:linear-gradient(#888,#292929);border-radius:5px 5px 0 0;
-}
-.rack-layout{
- display:grid;
- grid-template-columns:1.4fr 1.2fr 1fr 2.2fr;
- gap:9px;
-}
-.rack-panel{
- min-width:0;padding:10px 7px;
- border:1px solid #535a63;border-radius:4px;
- background:linear-gradient(145deg,#252a32,#101319);
- box-shadow:inset 0 2px 6px #000;
-}
-.rack-heading{
- text-align:center;color:#c6cbd0;font-size:9px;
- letter-spacing:1px;border-bottom:1px solid #555;
- padding-bottom:8px;margin-bottom:10px;
-}
-.lcd{
- height:80px;padding:9px;
- color:#092b40;font-family:monospace;
- background:linear-gradient(135deg,#c5e9f6,#78a9bd);
- border:5px solid #05090d;
- box-shadow:0 0 8px #5c94a9;
-}
-.lcd strong{display:block;font-size:13px}
-.lcd span{display:block;font-size:9px;margin-top:8px}
-.big-knob{
- width:67px;height:67px;margin:15px auto 6px;
- border-radius:50%;position:relative;
- border:5px solid #080a0e;
- background:radial-gradient(circle at 30% 25%,#777,#333 45%,#080808 75%);
- box-shadow:0 0 0 2px #777,inset 0 2px 5px #aaa,0 5px 8px #000;
-}
-.big-knob:after{
- content:"";position:absolute;top:5px;left:26px;
- width:4px;height:15px;background:#eee;border-radius:3px;
-}
-.rack-control{text-align:center;font-size:8px;color:#aaa;margin:8px 0}
-.rack-control input{width:95%;accent-color:#ff981b}
-.rack-buttons{display:flex;justify-content:center;gap:5px;margin-top:10px}
-.rack-control-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.small-knob{
- width:27px;height:27px;margin:5px auto;
- border-radius:50%;border:3px solid #07090d;
- background:radial-gradient(circle at 30% 25%,#777,#222 65%);
- box-shadow:0 0 0 1px #777;
-}
-.rack-meter{
- height:70px;display:flex;align-items:flex-end;
- justify-content:center;gap:4px;margin:12px 0;
-}
-.rack-meter i{
- width:7px;height:18%;background:#30363a;border-radius:2px;
-}
-.rack-meter i:nth-child(2n){height:35%}
-.rack-meter i:nth-child(3n){height:50%}
-.rack-meter i:nth-child(4n){height:70%}
-.rack-meter i.on{background:#65ee82;box-shadow:0 0 6px #52ff72}
-.level-screen{
- background:#050505;color:#aaff8a;
- font: bold 17px monospace;text-align:center;
- padding:8px;border:1px solid #444;
-}
-.six-channels{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.dllms-channel{
- text-align:center;background:#111820;
- border:1px solid #48505a;padding:6px 2px;border-radius:3px;
-}
-.dllms-channel b{font-size:9px;color:#eee}
-.dllms-channel .rack-meter{height:45px;gap:2px;margin:7px 0}
-.dllms-channel .rack-meter i{width:4px}
-.dllms-channel input{
- height:75px;width:23px;writing-mode:vertical-lr;
- direction:rtl;accent-color:#e6ad29;
-}
-.dllms-channel small{display:block;color:#aaa;font-size:7px}
-.rack-footer{
- display:flex;justify-content:space-between;gap:8px;
- border-top:1px solid #555;margin-top:12px;padding-top:9px;
- color:#aaa;font-size:8px;
-}
-.rack-footer strong{color:#ff981b;letter-spacing:2px}
-@media(max-width:600px){
- body{padding:6px}
- .rack-scroll{margin:0 -6px}
-}
-</style>
-</head>
-
-<body>
-<header>
-<h1>EQUALIZER BY RAPAEL</h1>
-<p>KALI PROJECT • DIGITAL AUDIO SYSTEM</p>
-</header>
-
-<section class="section">
-<h2>♫ AUDIO PLAYER</h2>
-<input type="file" id="audioFile" accept="audio/*">
-<audio id="audio" controls></audio>
+  <div id="ytPlayerBox">
+    <div id="ytPlayer"></div>
+  </div>
 </section>
 
-<h2 style="text-align:center;color:#ff941c">LUXSONA DIGITAL MIXER</h2>
-
-<div class="mixer-scroll">
-<div class="mixer">
- <div class="port-row">
-  <div class="port-group"><b>MIC 1</b><div class="port"></div><small>MIC / LINE</small></div>
-  <div class="port-group"><b>MIC 2</b><div class="port"></div><small>MIC / LINE</small></div>
-  <div class="port-group"><b>3 / 4</b><div class="port"></div><small>STEREO</small></div>
-  <div class="port-group"><b>CD / TAPE</b><div class="port"></div><small>INPUT</small></div>
-  <div class="port-group"><b>RETURNS</b><div class="port"></div><small>RETURN</small></div>
-  <div class="port-group"><b>MAIN OUTPUT</b><div class="port"></div><small>LEFT / RIGHT</small></div>
- </div>
-
- <div class="mixer-board" id="mixerBoard">
-  <div class="strip">
-   <div class="strip-title">CHANNEL 1</div>
-   <div class="knob-grid">
-    <div class="knob-control">GAIN<div class="knob"></div><input class="gain" type="range" min="0" max="150" value="100"></div>
-    <div class="knob-control">HIGH<div class="knob"></div><input class="high" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">PAN<div class="knob"></div><input class="pan" type="range" min="-100" max="100" value="0"></div>
-    <div class="knob-control">MID<div class="knob"></div><input class="mid" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">LOW<div class="knob"></div><input class="low" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">AUX<div class="knob"></div><input type="range" min="0" max="100" value="0"></div>
-   </div>
-   <div class="fader"><input class="channel-volume" type="range" min="0" max="150" value="100"></div>
-   <button class="mute">MUTE</button>
-  </div>
-  <div class="strip">
-   <div class="strip-title">CHANNEL 2</div>
-   <div class="knob-grid">
-    <div class="knob-control">GAIN<div class="knob"></div><input class="gain" type="range" min="0" max="150" value="100"></div>
-    <div class="knob-control">HIGH<div class="knob"></div><input class="high" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">PAN<div class="knob"></div><input class="pan" type="range" min="-100" max="100" value="0"></div>
-    <div class="knob-control">MID<div class="knob"></div><input class="mid" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">LOW<div class="knob"></div><input class="low" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">AUX<div class="knob"></div><input type="range" min="0" max="100" value="0"></div>
-   </div>
-   <div class="fader"><input class="channel-volume" type="range" min="0" max="150" value="100"></div>
-   <button class="mute">MUTE</button>
-  </div>
-  <div class="strip">
-   <div class="strip-title">CHANNEL 3</div>
-   <div class="knob-grid">
-    <div class="knob-control">GAIN<div class="knob"></div><input class="gain" type="range" min="0" max="150" value="100"></div>
-    <div class="knob-control">HIGH<div class="knob"></div><input class="high" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">PAN<div class="knob"></div><input class="pan" type="range" min="-100" max="100" value="0"></div>
-    <div class="knob-control">MID<div class="knob"></div><input class="mid" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">LOW<div class="knob"></div><input class="low" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">AUX<div class="knob"></div><input type="range" min="0" max="100" value="0"></div>
-   </div>
-   <div class="fader"><input class="channel-volume" type="range" min="0" max="150" value="100"></div>
-   <button class="mute">MUTE</button>
-  </div>
-  <div class="strip">
-   <div class="strip-title">CHANNEL 4</div>
-   <div class="knob-grid">
-    <div class="knob-control">GAIN<div class="knob"></div><input class="gain" type="range" min="0" max="150" value="100"></div>
-    <div class="knob-control">HIGH<div class="knob"></div><input class="high" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">PAN<div class="knob"></div><input class="pan" type="range" min="-100" max="100" value="0"></div>
-    <div class="knob-control">MID<div class="knob"></div><input class="mid" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">LOW<div class="knob"></div><input class="low" type="range" min="-15" max="15" value="0"></div>
-    <div class="knob-control">AUX<div class="knob"></div><input type="range" min="0" max="100" value="0"></div>
-   </div>
-   <div class="fader"><input class="channel-volume" type="range" min="0" max="150" value="100"></div>
-   <button class="mute">MUTE</button>
-  </div>
-  <div class="master-strip">
-   <div class="strip-title">EFFECT</div>
-   <div class="knob-grid">
-    <div class="knob-control">FX<div class="knob"></div><input type="range" min="0" max="100" value="20"></div>
-    <div class="knob-control">REVERB<div class="knob"></div><input type="range" min="0" max="100" value="0"></div>
-    <div class="knob-control">DELAY<div class="knob"></div><input type="range" min="0" max="100" value="0"></div>
-    <div class="knob-control">PHONE<div class="knob"></div><input type="range" min="0" max="100" value="70"></div>
-   </div>
-  </div>
-  <div class="master-strip">
-   <div class="strip-title">MASTER</div>
-   <div class="master-screen">BLUE</div>
-   <div class="knob-control">MASTER VOLUME<div class="knob"></div>
-    <input id="mixerMaster" type="range" min="0" max="150" value="100">
-   </div>
-   <div class="master-faders">
-    <input type="range" min="0" max="150" value="100">
-    <input type="range" min="0" max="150" value="100">
-   </div>
-  </div>
- </div>
- <div class="mixer-brand">LUXSONA • KALI PROJECT</div>
-</div>
-</div>
-
-<!-- AUDIO DLLMS: HTML LANGSUNG, BUKAN DIBUAT OLEH JAVASCRIPT -->
-<div class="dllms-section">
- <div class="dllms-title">AUDIO DLLMS DIGITAL PROCESSOR</div>
- <div class="rack-scroll">
-  <div class="rack">
-   <div class="rack-layout">
-
-    <div class="rack-panel">
-     <div class="rack-heading">DIGITAL AUDIO PROCESSOR</div>
-     <div class="lcd">
-      <strong id="lcdTitle">AUDIO DLLMS</strong>
-      <span id="lcdStatus">SYSTEM READY</span>
-      <span id="lcdPreset">PRESET: LIVE</span>
-     </div>
-     <div class="rack-control">
-      <div class="big-knob"></div>
-      MASTER PROCESSOR
-      <input id="processorVolume" type="range" min="0" max="150" value="100">
-     </div>
-     <div class="rack-buttons">
-      <button id="presetButton">PRESET</button>
-      <button id="bypassButton">BYPASS</button>
-     </div>
-    </div>
-
-    <div class="rack-panel">
-     <div class="rack-heading">INPUT / OUTPUT CONTROL</div>
-     <div class="rack-control-grid">
-      <div class="rack-control">INPUT
-       <div class="small-knob"></div>
-       <input id="inputLevel" type="range" min="0" max="150" value="100">
-      </div>
-      <div class="rack-control">OUTPUT
-       <div class="small-knob"></div>
-       <input id="outputLevel" type="range" min="0" max="150" value="100">
-      </div>
-      <div class="rack-control">LOW
-       <div class="small-knob"></div>
-       <input id="dllmsLow" type="range" min="-15" max="15" value="0">
-      </div>
-      <div class="rack-control">HIGH
-       <div class="small-knob"></div>
-       <input id="dllmsHigh" type="range" min="-15" max="15" value="0">
-      </div>
-     </div>
-    </div>
-
-    <div class="rack-panel">
-     <div class="rack-heading">SIGNAL METER</div>
-     <div class="rack-meter" id="mainMeter">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-     </div>
-     <div class="level-screen" id="levelText">0 dB</div>
-     <div class="rack-control">OUTPUT LEVEL</div>
-    </div>
-
-    <div class="rack-panel">
-     <div class="rack-heading">DIGITAL CHANNEL PROCESSING</div>
-     <div class="six-channels">
-      <div class="dllms-channel"><b>CH 1</b><div class="rack-meter"><i></i><i></i><i></i><i></i><i></i></div><input class="dllmsFader" type="range" min="0" max="150" value="100"><small>LEVEL</small></div>
-      <div class="dllms-channel"><b>CH 2</b><div class="rack-meter"><i></i><i></i><i></i><i></i><i></i></div><input class="dllmsFader" type="range" min="0" max="150" value="100"><small>LEVEL</small></div>
-      <div class="dllms-channel"><b>CH 3</b><div class="rack-meter"><i></i><i></i><i></i><i></i><i></i></div><input class="dllmsFader" type="range" min="0" max="150" value="100"><small>LEVEL</small></div>
-      <div class="dllms-channel"><b>CH 4</b><div class="rack-meter"><i></i><i></i><i></i><i></i><i></i></div><input class="dllmsFader" type="range" min="0" max="150" value="100"><small>LEVEL</small></div>
-      <div class="dllms-channel"><b>CH 5</b><div class="rack-meter"><i></i><i></i><i></i><i></i><i></i></div><input class="dllmsFader" type="range" min="0" max="150" value="100"><small>LEVEL</small></div>
-      <div class="dllms-channel"><b>CH 6</b><div class="rack-meter"><i></i><i></i><i></i><i></i><i></i></div><input class="dllmsFader" type="range" min="0" max="150" value="100"><small>LEVEL</small></div>
-     </div>
-    </div>
-
-   </div>
-   <div class="rack-footer">
-    <strong>AUDIO DLLMS</strong>
-    <span>DIGITAL SOUND PROCESSOR</span>
-    <span>RAPAEL • KALI PROJECT</span>
-   </div>
-  </div>
- </div>
-</div>
+<style>
+#yt-music {
+  background: #111;
+  color: white;
+  border: 1px solid #ff7600;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 20px 0;
+  font-family: Arial, sans-serif;
+}
+#yt-music h2 { color: #ff8500; }
+.yt-search {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.yt-search input {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px;
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 6px;
+}
+.yt-search button {
+  background: #ff7600;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.yt-result {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  margin-top: 10px;
+  background: #202020;
+  border-radius: 8px;
+  cursor: pointer;
+  align-items: center;
+}
+.yt-result:hover { background: #333; }
+.yt-result img {
+  width: 120px;
+  border-radius: 6px;
+}
+.yt-result b { color: #ff8500; }
+#ytPlayerBox {
+  margin-top: 18px;
+  width: 100%;
+}
+#ytPlayer {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+#ytPlayer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+#ytStatus {
+  margin-top: 12px;
+  color: #ffad55;
+}
+</style>
 
 <script>
-const audio=document.getElementById("audio");
-let audioURL=null;
+const YOUTUBE_API_KEY = "MASUKKAN_API_KEY_KAMU";
 
-document.getElementById("audioFile").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(audioURL)URL.revokeObjectURL(audioURL);
- audioURL=URL.createObjectURL(file);
- audio.src=audioURL;
- audio.load();
-});
+async function searchYouTube() {
+  const query = document.getElementById("ytQuery").value.trim();
+  const results = document.getElementById("ytResults");
+  const status = document.getElementById("ytStatus");
 
-let ctx=null,source=null,analyser=null;
-let masterGain=null,lowFilter=null,highFilter=null;
-let channels=[],ready=false,bypassed=false;
+  if (!query) {
+    status.textContent = "Masukkan judul musik terlebih dahulu.";
+    return;
+  }
 
-function setupAudio(){
- if(ready)return;
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC){alert("Browser tidak mendukung Web Audio.");return}
- ctx=new AC();
- source=ctx.createMediaElementSource(audio);
- lowFilter=ctx.createBiquadFilter();
- lowFilter.type="lowshelf";
- lowFilter.frequency.value=150;
- highFilter=ctx.createBiquadFilter();
- highFilter.type="highshelf";
- highFilter.frequency.value=5000;
- masterGain=ctx.createGain();
- analyser=ctx.createAnalyser();
- analyser.fftSize=128;
+  if (YOUTUBE_API_KEY === "MASUKKAN_API_KEY_KAMU") {
+    status.textContent = "API Key YouTube belum dipasang.";
+    return;
+  }
 
- source.connect(lowFilter);
- lowFilter.connect(highFilter);
+  status.textContent = "Sedang mencari musik...";
+  results.innerHTML = "";
 
- for(let i=0;i<4;i++){
-  const gain=ctx.createGain();
-  const low=ctx.createBiquadFilter();
-  const mid=ctx.createBiquadFilter();
-  const high=ctx.createBiquadFilter();
-  const pan=ctx.createStereoPanner();
-  low.type="lowshelf";low.frequency.value=150;
-  mid.type="peaking";mid.frequency.value=1000;mid.Q.value=1;
-  high.type="highshelf";high.frequency.value=5000;
+  try {
+    const url = new URL(
+      "https://www.googleapis.com/youtube/v3/search"
+    );
 
-  highFilter.connect(gain);
-  gain.connect(low);
-  low.connect(mid);
-  mid.connect(high);
-  high.connect(pan);
-  pan.connect(masterGain);
-  channels.push({gain,low,mid,high,pan});
- }
+    url.search = new URLSearchParams({
+      part: "snippet",
+      q: query,
+      type: "video",
+      maxResults: "10",
+      videoCategoryId: "10",
+      key: YOUTUBE_API_KEY
+    });
 
- masterGain.connect(analyser);
- analyser.connect(ctx.destination);
- ready=true;
- applyProcessor();
- animateMeters();
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error?.message || "Pencarian gagal.");
+    }
+
+    if (!data.items || data.items.length === 0) {
+      status.textContent = "Musik tidak ditemukan.";
+      return;
+    }
+
+    status.textContent = "Hasil pencarian:";
+
+    data.items.forEach(item => {
+      const videoId = item.id.videoId;
+      const title = item.snippet.title;
+      const thumbnail = item.snippet.thumbnails.medium.url;
+
+      const card = document.createElement("div");
+      card.className = "yt-result";
+
+      const img = document.createElement("img");
+      img.src = thumbnail;
+      img.alt = "";
+
+      const info = document.createElement("div");
+      const name = document.createElement("b");
+      name.textContent = title;
+
+      const channel = document.createElement("p");
+      channel.textContent = item.snippet.channelTitle;
+
+      info.append(name, channel);
+      card.append(img, info);
+
+      card.addEventListener("click", () => {
+        playYouTube(videoId);
+      });
+
+      results.appendChild(card);
+    });
+
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  }
 }
 
-audio.addEventListener("play",async()=>{
- setupAudio();
- if(ctx&&ctx.state==="suspended")await ctx.resume();
-});
+function playYouTube(videoId) {
+  document.getElementById("ytPlayer").innerHTML = "";
 
-function applyProcessor(){
- if(!ready)return;
- lowFilter.gain.value=Number(document.getElementById("dllmsLow").value);
- highFilter.gain.value=Number(document.getElementById("dllmsHigh").value);
- const input=Number(document.getElementById("inputLevel").value)/100;
- const output=Number(document.getElementById("outputLevel").value)/100;
- const processor=Number(document.getElementById("processorVolume").value)/100;
- masterGain.gain.value=bypassed?1:input*output*processor;
+  const iframe = document.createElement("iframe");
+  iframe.src =
+    "https://www.youtube-nocookie.com/embed/" +
+    encodeURIComponent(videoId) +
+    "?autoplay=1&rel=0";
+
+  iframe.allow =
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+  iframe.allowFullscreen = true;
+  iframe.title = "YouTube Music Player";
+
+  document.getElementById("ytPlayer").appendChild(iframe);
 }
 
-["dllmsLow","dllmsHigh","inputLevel","outputLevel","processorVolume"].forEach(id=>{
- document.getElementById(id).addEventListener("input",applyProcessor);
+document.getElementById("ytQuery").addEventListener("keydown", e => {
+  if (e.key === "Enter") searchYouTube();
 });
-
-document.querySelectorAll(".strip").forEach((strip,i)=>{
- const f=channels[i];
- strip.querySelector(".gain").addEventListener("input",e=>{
-  if(ready)f.gain.gain.value=Number(e.target.value)/100;
- });
- strip.querySelector(".low").addEventListener("input",e=>{
-  if(ready)f.low.gain.value=Number(e.target.value);
- });
- strip.querySelector(".mid").addEventListener("input",e=>{
-  if(ready)f.mid.gain.value=Number(e.target.value);
- });
- strip.querySelector(".high").addEventListener("input",e=>{
-  if(ready)f.high.gain.value=Number(e.target.value);
- });
- strip.querySelector(".pan").addEventListener("input",e=>{
-  if(ready)f.pan.pan.value=Number(e.target.value)/100;
- });
- strip.querySelector(".channel-volume").addEventListener("input",e=>{
-  if(ready)f.gain.gain.value=Number(e.target.value)/100;
- });
- strip.querySelector(".mute").addEventListener("click",e=>{
-  e.currentTarget.classList.toggle("active");
-  if(ready)f.gain.gain.value=e.currentTarget.classList.contains("active")?0:1;
- });
-});
-
-docu
+</script>
