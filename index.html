@@ -3,404 +3,517 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EQUALIZER BY RAPAEL - KALI PROJECT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EQUALIZER BY RAPAEL</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#080808;color:white;
- font-family:Arial,sans-serif;padding:14px;
+ margin:0;
+ background:#171717;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px 10px;
 }
-header{text-align:center;margin:10px 0 22px}
-header h1{color:#ff8615;font-size:23px;letter-spacing:2px;margin:0}
-header p{font-size:10px;letter-spacing:3px;color:#888}
-.player{
- max-width:850px;margin:0 auto 20px;
- background:#181818;border:1px solid #444;
- border-radius:10px;padding:14px;
+
+header{
+ text-align:center;
+ margin-bottom:20px;
 }
-.player h3{font-size:12px;color:#ff8615}
-input[type=file]{width:100%;color:#aaa}
-audio{width:100%;margin-top:10px}
-.mixer-wrap{max-width:850px;margin:auto}
-.mixer{
- position:relative;background:#080808;
- border:9px solid #f28a13;border-radius:19px;
- padding:10px;box-shadow:0 0 0 3px #793d08,0 15px 35px #000;
+
+header h1{
+ color:#ff8500;
+ font-size:24px;
+ letter-spacing:2px;
+ margin-bottom:5px;
+}
+
+header p{color:#999;font-size:12px}
+
+.rack{
+ max-width:1200px;
+ margin:auto;
+ background:linear-gradient(90deg,#aaa,#e0e0e0 5%,#999 95%,#ddd);
+ padding:13px;
+ border-radius:5px;
+ box-shadow:0 10px 35px #000;
+}
+
+.machine{
+ background:#202020;
+ border:2px solid #555;
+ display:grid;
+ grid-template-columns:125px minmax(0,1fr);
+ min-width:850px;
+}
+
+.left-panel{
+ border-right:2px solid #666;
+ padding:8px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.brand{
+ text-align:center;
+ font-weight:bold;
+ color:#ddd;
+ font-size:13px;
+ letter-spacing:1px;
+ padding:8px 0;
+}
+
+.module{
+ border:1px solid #555;
+ padding:8px 5px;
+ text-align:center;
+}
+
+.module label{
+ font-size:9px;
+ color:#aaa;
+ display:block;
+ margin-bottom:8px;
+}
+
+.knob{
+ width:43px;
+ height:43px;
+ border-radius:50%;
+ margin:5px auto;
+ background:radial-gradient(circle at 35% 30%,#aaa,#444 55%,#111);
+ border:3px solid #777;
+ position:relative;
+ box-shadow:0 2px 5px #000;
+}
+
+.knob:after{
+ content:"";
+ position:absolute;
+ width:3px;
+ height:12px;
+ background:#ff8500;
+ top:3px;
+ left:17px;
+}
+
+.knob-control{
+ width:100%;
+ accent-color:#ff8500;
+}
+
+.leds{
+ display:flex;
+ justify-content:center;
+ gap:4px;
+ margin:8px 0;
+}
+
+.led{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#333;
+}
+
+.led.active{background:#39ed55;box-shadow:0 0 6px #39ed55}
+
+.main-eq{
+ padding:12px 8px;
  overflow:hidden;
 }
-.brand{
- text-align:right;font-weight:bold;font-style:italic;
- color:#ddd;font-family:Georgia,serif;padding:4px 10px 1px;
-}
-.top{
- display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr 1fr 1.5fr;
- background:linear-gradient(#292929,#101010);
- border:1px solid #555;border-radius:4px;
- padding:8px 4px;gap:3px;
-}
-.portgroup{
- min-width:0;text-align:center;border-right:1px solid #555;
- padding:2px 3px;
-}
-.portgroup:last-child{border:0}
-.portgroup b{
- display:block;background:#eee;color:#111;
- font-size:8px;padding:3px 1px;margin-bottom:7px;
-}
-.port{
- display:inline-block;width:27px;height:27px;
- background:radial-gradient(circle,#050505 0 35%,#777 38% 44%,#171717 48%);
- border:2px solid #555;border-radius:50%;margin:3px 1px;
-}
-.port.small{width:17px;height:17px}
-.port.red{border-color:#a34b4b}
-.port-label{font-size:7px;color:#bbb}
-.mainboard{
- margin-top:8px;padding:9px 5px 12px;
- background:linear-gradient(120deg,#171717,#080808);
- border:1px solid #4a4a4a;border-radius:5px;
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.05fr 1.65fr;
- gap:5px;
-}
+
 .channel{
- position:relative;min-width:0;
- background:linear-gradient(90deg,#161616,#222,#101010);
- border-right:1px solid #76552b;
- padding:5px 3px;text-align:center;
+ margin-bottom:14px;
+ border-bottom:1px solid #555;
+ padding-bottom:12px;
 }
+
 .channel-title{
- color:#eee;font-size:10px;font-weight:bold;
- border-bottom:1px solid #555;padding-bottom:5px;
+ font-size:11px;
+ color:#ff8500;
+ font-weight:bold;
+ margin-bottom:10px;
 }
-.knob-grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:7px 1px;margin-top:8px;
+
+.bands{
+ display:grid;
+ grid-template-columns:repeat(31,minmax(18px,1fr));
+ gap:3px;
 }
-.knobbox{font-size:7px;color:#aaa;text-align:center}
-.knob{
- width:31px;height:31px;border-radius:50%;
- margin:3px auto 2px;position:relative;
- border:3px solid #090909;
- background:radial-gradient(circle at 35% 30%,#555,#222 45%,#080808 75%);
- box-shadow:0 2px 5px #000,inset 0 1px 3px #777;
+
+.band{
+ text-align:center;
+ min-width:0;
 }
-.knob:before{
- content:"";position:absolute;width:3px;height:9px;
- background:#f5f5f5;top:1px;left:11px;border-radius:3px;
+
+.freq{
+ font-size:8px;
+ color:#bbb;
+ height:18px;
+ white-space:nowrap;
 }
-.knob.red{box-shadow:0 0 0 2px #572222,inset 0 1px 3px #777}
-.knob.yellow{box-shadow:0 0 0 2px #756021,inset 0 1px 3px #777}
-.knob.green{box-shadow:0 0 0 2px #23622d,inset 0 1px 3px #777}
-.knobbox input{
- width:95%;height:12px;accent-color:#f3a51b;
-}
-.faderbox{
- height:155px;margin:9px auto 5px;width:43px;
- border:1px solid #777;border-radius:4px;
- background:linear-gradient(90deg,#070707,#292929,#080808);
- display:flex;justify-content:center;align-items:center;
-}
-.faderbox input{
+
+.band input{
+ writing-mode:vertical-lr;
+ direction:rtl;
  appearance:slider-vertical;
- writing-mode:vertical-lr;direction:rtl;
- height:137px;width:27px;accent-color:#ddd;
+ width:18px;
+ height:105px;
+ accent-color:#aaa;
+ cursor:pointer;
+ margin:0;
 }
-.channel-number{
- font-size:9px;color:#ddd;border:1px solid #555;
- display:inline-block;padding:2px 10px;
+
+.db{
+ font-size:8px;
+ color:#ff8500;
+ margin-top:4px;
 }
-.master-section{
- padding:5px 3px;text-align:center;
- background:linear-gradient(90deg,#171717,#242424,#111);
- border-left:1px solid #76552b;
+
+.scale{
+ display:flex;
+ justify-content:space-between;
+ color:#888;
+ font-size:9px;
+ margin:5px 0;
 }
-.digital{
- display:flex;justify-content:center;gap:5px;
- margin:9px 0;background:#050505;padding:8px 2px;
- border:2px solid #444;border-radius:4px;
- color:#aaff80;font-family:monospace;
- font-size:16px;font-weight:bold;
- text-shadow:0 0 7px #5dff40;
+
+.controls{
+ max-width:1200px;
+ margin:18px auto;
+ background:#242424;
+ border:1px solid #555;
+ padding:16px;
+ border-radius:8px;
 }
-.digital span:first-child{color:#ffca55}
-.fx-title{font-size:9px;color:#aaa;margin:8px 0}
-.fx-knobs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.leds{
- display:flex;flex-direction:column;gap:4px;
- margin:12px auto;width:35px;
+
+.controls h3{color:#ff8500;font-size:14px}
+
+button,.file-label{
+ background:#ff7900;
+ color:white;
+ border:0;
+ padding:11px 15px;
+ border-radius:5px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
 }
-.leds i{height:5px;border-radius:4px;background:#393939}
-.leds i:nth-child(1),.leds i:nth-child(2){background:#c3ae39;box-shadow:0 0 5px #d7be30}
-.leds i:nth-child(3){background:#e66b22}
-.power{
- width:42px;height:42px;border-radius:50%;
- background:radial-gradient(circle,#222,#050505);
- color:#ddd;border:3px solid #666;font-size:22px;
- margin:10px auto;cursor:pointer;
-}
-.master-faders{
- display:flex;justify-content:space-around;gap:3px;
+
+button:hover,.file-label:hover{background:#d96500}
+
+input[type=file]{display:none}
+
+audio{width:100%;margin-top:15px}
+
+.status{
+ color:#aaa;
+ font-size:12px;
  margin-top:8px;
 }
-.master-fader{
- width:30%;background:#0b0b0b;border:1px solid #555;
- height:158px;border-radius:3px;
-}
-.master-fader input{
- appearance:slider-vertical;writing-mode:vertical-lr;
- direction:rtl;height:140px;width:100%;
- accent-color:#e7b82e;margin-top:7px;
-}
-.master-fader:nth-child(2) input{accent-color:#d22b20}
-.master-fader:nth-child(3) input{accent-color:#d22b20}
-.master-fader label{font-size:8px;color:#bbb}
-.mixer-bottom{
- display:flex;justify-content:space-between;
- border-top:1px solid #555;padding:8px 4px 0;
- font-size:8px;color:#aaa;
-}
-button{
- cursor:pointer;background:#292929;color:#ddd;
- border:1px solid #555;border-radius:4px;
- padding:6px;font-size:9px;
-}
-button.active{background:#ff8410;color:#111}
-.channel-buttons{display:flex;justify-content:center;gap:3px;margin-top:5px}
-@media(max-width:520px){
- body{padding:7px}
- .mixer-wrap{overflow-x:auto;padding:5px 0}
- .mixer{width:650px;max-width:none}
- .player{padding:10px}
+
+@media(max-width:600px){
+ body{padding:10px 5px}
  header h1{font-size:19px}
+ .rack{padding:6px}
+ .machine{grid-template-columns:110px minmax(0,1fr)}
+ .main-eq{padding:8px 5px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>EQUALIZER BY RAPAEL</h1>
-<p>KALI PROJECT • DIGITAL AUDIO MIXER</p>
+<p>PROFESSIONAL STEREO GRAPHIC EQUALIZER</p>
 </header>
 
-<div class="player">
-<h3>♫ AUDIO INPUT</h3>
-<input type="file" id="file" accept="audio/*">
+<div class="rack">
+<div class="machine">
+
+<div class="left-panel">
+
+<div class="brand">
+RAPAEL<br>
+<span style="font-size:9px;color:#888">STEREO EQ</span>
+</div>
+
+<div class="module">
+<label>INPUT LEVEL</label>
+<div class="knob"></div>
+<input class="knob-control" id="inputGain"
+type="range" min="0" max="2" step=".01" value="1">
+</div>
+
+<div class="module">
+<label>LED SIGNAL</label>
+<div class="leds" id="leds">
+<span class="led"></span><span class="led"></span>
+<span class="led"></span><span class="led"></span>
+<span class="led"></span><span class="led"></span>
+</div>
+<label>STEREO LEFT / RIGHT</label>
+</div>
+
+<div class="module">
+<label>MASTER OUTPUT</label>
+<div class="knob"></div>
+<input class="knob-control" id="master"
+type="range" min="0" max="1.5" step=".01" value=".8">
+</div>
+
+<div class="module">
+<label>EQ RANGE</label>
+<button onclick="setRange(6)">±6 dB</button>
+<button onclick="setRange(12)">±12 dB</button>
+</div>
+
+</div>
+
+<div class="main-eq">
+
+<div class="channel">
+<div class="channel-title">CHANNEL LEFT (L)</div>
+<div class="scale"><span>+12 dB</span><span>0 dB</span><span>-12 dB</span></div>
+<div class="bands" id="leftBands"></div>
+</div>
+
+<div class="channel">
+<div class="channel-title">CHANNEL RIGHT (R)</div>
+<div class="scale"><span>+12 dB</span><span>0 dB</span><span>-12 dB</span></div>
+<div class="bands" id="rightBands"></div>
+</div>
+
+</div>
+</div>
+</div>
+
+<div class="controls">
+<h3>🎵 AUDIO INPUT</h3>
+
+<label class="file-label" for="musicFile">
+PILIH FILE MUSIK
+</label>
+<input type="file" id="musicFile" accept="audio/*">
+
+<button onclick="resetEQ()">RESET EQUALIZER</button>
+<button onclick="flatEQ()">FLAT</button>
+
 <audio id="audio" controls></audio>
-</div>
-
-<div class="mixer-wrap">
-<div class="mixer">
-
-<!-- BAGIAN PORT ATAS -->
-<div class="top">
- <div class="portgroup">
-  <b>1</b><div class="port"></div>
-  <div class="port-label">MIC</div>
-  <div class="port"></div><div class="port-label">LINE</div>
- </div>
- <div class="portgroup">
-  <b>2</b><div class="port"></div>
-  <div class="port-label">MIC</div>
-  <div class="port"></div><div class="port-label">LINE</div>
- </div>
- <div class="portgroup">
-  <b>3/4</b><div class="port"></div>
-  <div class="port-label">L MONO</div>
-  <div class="port"></div><div class="port-label">R</div>
- </div>
- <div class="portgroup">
-  <b>CD/TAPE</b>
-  <div class="port small"></div><div class="port small"></div>
-  <div class="port small red"></div><div class="port small red"></div>
-  <div class="port-label">INPUT / OUTPUT</div>
- </div>
- <div class="portgroup">
-  <b>RETURNS</b>
-  <div class="port"></div><div class="port small"></div>
-  <div class="port-label">RETURN / PHONE</div>
- </div>
- <div class="portgroup">
-  <b>MAIN OUTPUTS</b>
-  <div class="port"></div><div class="port"></div>
-  <div class="port-label">LEFT / RIGHT</div>
-  <div class="port small"></div><div class="port small"></div>
- </div>
-</div>
-
-<!-- PANEL MIXER -->
-<div class="mainboard" id="mainboard"></div>
-
-<div class="mixer-bottom">
- <span>POWER • DIGITAL MIXER</span>
- <span>RAPAEL AUDIO SYSTEM</span>
-</div>
-<div class="brand">KALI PROJECT</div>
+<div class="status" id="status">
+Silakan pilih file musik untuk menggunakan equalizer.
 </div>
 </div>
 
 <script>
+const frequencies=[
+"20","25","31.5","40","50","63","80","100",
+"125","160","200","250","315","400","500",
+"630","800","1k","1.25k","1.6k","2k","2.5k",
+"3.15k","4k","5k","6.3k","8k","10k","12.5k",
+"16k","20k"
+];
+
+let range=12;
+let audioContext=null;
+let source=null;
+let leftFilters=[];
+let rightFilters=[];
+let masterNode=null;
+let inputNode=null;
+let analyser=null;
+
 const audio=document.getElementById("audio");
-document.getElementById("file").onchange=e=>{
- const f=e.target.files[0];
- if(f)audio.src=URL.createObjectURL(f);
-};
 
-const board=document.getElementById("mainboard");
-const names=["CHANNEL 1","CHANNEL 2","CHANNEL 3/4","CHANNEL 4"];
-const channelData=[];
+function createBands(){
+ ["leftBands","rightBands"].forEach((containerId,channel)=>{
+  const container=document.getElementById(containerId);
 
-function knob(label,color,min,max,value){
- return `<div class="knobbox">${label}
- <div class="knob ${color}"></div>
- <input type="range" min="${min}" max="${max}" value="${value}" data-knob="${label}">
- </div>`;
-}
+  frequencies.forEach((freq,i)=>{
+   const band=document.createElement("div");
+   band.className="band";
 
-for(let i=0;i<4;i++){
- const el=document.createElement("div");
- el.className="channel";
- el.innerHTML=`
- <div class="channel-title">${names[i]}</div>
- <div class="knob-grid">
- ${knob("GAIN","red",0,150,100)}
- ${knob("HIGH","yellow",-15,15,0)}
- ${knob("PAN","yellow",-100,100,0)}
- ${knob("MID","yellow",-15,15,0)}
- ${knob("LOW","yellow",-15,15,0)}
- ${knob("AUX","white",0,100,0)}
- </div>
- <div class="faderbox">
- <input type="range" min="0" max="150" value="100" class="channel-fader">
- </div>
- <div class="channel-number">${i+1}</div>
- <div class="channel-buttons">
- <button class="mute">MUTE</button>
- <button class="solo">SOLO</button>
- </div>`;
- board.appendChild(el);
- channelData.push({element:el});
-}
+   const label=document.createElement("div");
+   label.className="freq";
+   label.textContent=freq;
 
-const fx=document.createElement("div");
-fx.className="master-section";
-fx.innerHTML=`
- <div class="channel-title">EFFECTS</div>
- <div class="fx-title">FX CONTROL</div>
- <div class="fx-knobs">
- ${knob("FX SEND","white",0,100,30)}
- ${knob("REPEAT","green",0,100,25)}
- ${knob("RETURN","green",0,100,30)}
- ${knob("PHONE","green",0,100,70)}
- </div>
- <div class="leds">${"<i></i>".repeat(8)}</div>
- <button class="power" id="power">⏻</button>
- <div class="port-label">POWER</div>`;
-board.appendChild(fx);
+   const slider=document.createElement("input");
+   slider.type="range";
+   slider.min=-range;
+   slider.max=range;
+   slider.step=0.5;
+   slider.value=0;
 
-const master=document.createElement("div");
-master.className="master-section";
-master.innerHTML=`
- <div class="channel-title">MASTER</div>
- <div class="digital"><span>99</span><span id="display">BLUE</span></div>
- <div class="knobbox">MASTER CONTROL
- <div class="knob"></div>
- <input id="masterGain" type="range" min="0" max="150" value="100">
- </div>
- <div class="leds">${"<i></i>".repeat(10)}</div>
- <div class="master-faders">
- <div class="master-fader"><input type="range" min="0" max="150" value="100"><label>FX</label></div>
- <div class="master-fader"><input type="range" min="0" max="150" value="100"><label>L</label></div>
- <div class="master-fader"><input type="range" min="0" max="150" value="100"><label>R</label></div>
- </div>`;
-board.appendChild(master);
+   const db=document.createElement("div");
+   db.className="db";
+   db.textContent="0";
 
-// Web Audio
-let ctx,source,masterGain,filters=[],ready=false;
-function setup(){
- if(ready)return;
- const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC)return;
- ctx=new AC();
- source=ctx.createMediaElementSource(audio);
- masterGain=ctx.createGain();
- const merger=ctx.createChannelMerger(2);
- const analyser=ctx.createAnalyser();
- analyser.fftSize=128;
+   slider.addEventListener("input",()=>{
+    db.textContent=Number(slider.value).toFixed(1);
+    updateFilter(channel,i,Number(slider.value));
+   });
 
- channelData.forEach((ch,i)=>{
-  const gain=ctx.createGain();
-  const low=ctx.createBiquadFilter();
-  const mid=ctx.createBiquadFilter();
-  const high=ctx.createBiquadFilter();
-  const pan=ctx.createStereoPanner();
-  low.type="lowshelf";low.frequency.value=150;
-  mid.type="peaking";mid.frequency.value=1000;mid.Q.value=1;
-  high.type="highshelf";high.frequency.value=5000;
-
-  source.connect(gain);
-  gain.connect(low);low.connect(mid);
-  mid.connect(high);high.connect(pan);
-  pan.connect(masterGain);
-  filters.push({gain,low,mid,high,pan});
- });
- masterGain.connect(analyser);
- analyser.connect(ctx.destination);
- ready=true;
- draw(analyser);
-}
-audio.addEventListener("play",async()=>{
- setup();
- if(ctx&&ctx.state==="suspended")await ctx.resume();
-});
-
-channelData.forEach((ch,i)=>{
- const el=ch.element;
- el.querySelectorAll("[data-knob]").forEach(input=>{
-  input.addEventListener("input",()=>{
-   if(!ready)return;
-   const f=filters[i],v=Number(input.value);
-   switch(input.dataset.knob){
-    case "GAIN":f.gain.gain.value=v/100;break;
-    case "HIGH":f.high.gain.value=v;break;
-    case "MID":f.mid.gain.value=v;break;
-    case "LOW":f.low.gain.value=v;break;
-    case "PAN":f.pan.pan.value=v/100;break;
-   }
+   band.append(label,slider,db);
+   container.appendChild(band);
   });
  });
- const fader=el.querySelector(".channel-fader");
- fader.oninput=()=>{
-  if(ready)filters[i].gain.gain.value=Number(fader.value)/100;
- };
- el.querySelector(".mute").onclick=e=>{
-  e.currentTarget.classList.toggle("active");
-  if(ready)filters[i].gain.gain.value=
-   e.currentTarget.classList.contains("active")?0:Number(fader.value)/100;
- };
-});
+}
 
-document.getElementById("masterGain").oninput=e=>{
- if(ready)masterGain.gain.value=Number(e.target.value)/100;
-};
-document.getElementById("power").onclick=e=>{
- e.currentTarget.classList.toggle("active");
- if(ready)masterGain.gain.value=
-  e.currentTarget.classList.contains("active")?0:1;
-};
-function draw(analyser){
- const data=new Uint8Array(analyser.frequencyBinCount);
- function loop(){
-  analyser.getByteFrequencyData(data);
-  const level=data.reduce((a,b)=>a+b,0)/data.length;
-  document.querySelectorAll(".leds i").forEach((led,i)=>{
-   led.style.background=i<level/10?"#ff8a18":"#333";
-   led.style.boxShadow=i<level/10?"0 0 5px #ff8a18":"none";
-  });
-  requestAnimationFrame(loop);
+function initializeAudio(){
+ if(audioContext) return;
+
+ const AudioContextClass=
+ window.AudioContext||window.webkitAudioContext;
+
+ audioContext=new AudioContextClass();
+
+ source=audioContext.createMediaElementSource(audio);
+
+ const splitter=audioContext.createChannelSplitter(2);
+ const merger=audioContext.createChannelMerger(2);
+
+ inputNode=audioContext.createGain();
+ masterNode=audioContext.createGain();
+
+ analyser=audioContext.createAnalyser();
+ analyser.fftSize=256;
+
+ source.connect(inputNode);
+ inputNode.connect(splitter);
+
+ let previousLeft=splitter;
+ let previousRight=splitter;
+
+ frequencies.forEach((freq,i)=>{
+  const hz=parseFloat(freq)*(
+   freq.includes("k")?1000:1
+  );
+
+  const left=audioContext.createBiquadFilter();
+  const right=audioContext.createBiquadFilter();
+
+  left.type="peaking";
+  right.type="peaking";
+
+  left.frequency.value=hz;
+  right.frequency.value=hz;
+
+  left.Q.value=1.4;
+  right.Q.value=1.4;
+
+  left.gain.value=0;
+  right.gain.value=0;
+
+  if(i===0){
+   splitter.connect(left,0);
+   splitter.connect(right,1);
+  }else{
+   previousLeft.connect(left);
+   previousRight.connect(right);
+  }
+
+  previousLeft=left;
+  previousRight=right;
+
+  left.connect(merger,0,0);
+  right.connect(merger,0,1);
+
+  leftFilters.push(left);
+  rightFilters.push(right);
+ });
+
+ merger.connect(masterNode);
+ masterNode.connect(analyser);
+ analyser.connect(audioContext.destination);
+
+ updateLevels();
+}
+
+function updateFilter(channel,index,value){
+ if(!audioContext)return;
+
+ const filters=channel===0?leftFilters:rightFilters;
+
+ if(filters[index]){
+  filters[index].gain.setTargetAtTime(
+   value,audioContext.currentTime,.015
+  );
  }
- loop();
 }
+
+function updateLevels(){
+ if(!analyser)return;
+
+ const data=new Uint8Array(analyser.frequencyBinCount);
+
+ function draw(){
+  requestAnimationFrame(draw);
+  analyser.getByteFrequencyData(data);
+
+  const average=data.reduce((a,b)=>a+b,0)/data.length;
+  const count=Math.min(6,Math.floor(average/22));
+
+  document.querySelectorAll(".led").forEach((led,i)=>{
+   led.classList.toggle("active",i<count);
+  });
+ }
+
+ draw();
+}
+
+document.getElementById("musicFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ audio.src=URL.createObjectURL(file);
+ document.getElementById("status").textContent=
+ "Musik dipilih: "+file.name;
+
+ audio.load();
+});
+
+audio.addEventListener("play",async()=>{
+ initializeAudio();
+ await audioContext.resume();
+});
+
+document.getElementById("inputGain").addEventListener("input",e=>{
+ if(inputNode) inputNode.gain.value=Number(e.target.value);
+});
+
+document.getElementById("master").addEventListener("input",e=>{
+ if(masterNode) masterNode.gain.value=Number(e.target.value);
+});
+
+function flatEQ(){
+ document.querySelectorAll(".bands input").forEach(slider=>{
+  slider.value=0;
+  slider.dispatchEvent(new Event("input"));
+ });
+}
+
+function resetEQ(){
+ flatEQ();
+ document.getElementById("inputGain").value=1;
+ document.getElementById("master").value=.8;
+ if(inputNode)inputNode.gain.value=1;
+ if(masterNode)masterNode.gain.value=.8;
+}
+
+function setRange(value){
+ range=value;
+ document.querySelectorAll(".bands input").forEach(slider=>{
+  slider.min=-range;
+  slider.max=range;
+ });
+}
+
+createBands();
 </script>
+
 </body>
 </html>
