@@ -61,8 +61,24 @@ body{display:flex;align-items:center;justify-content:center}
  .screen-buttons button{min-height:23px}
  .rail button{border-radius:8px}
 }
-@media(orientation:portrait) and (max-width:700px){
- body:after{content:"Putar HP ke posisi landscape untuk tampilan penuh seperti Ashley DTX 02";position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:80%;text-align:center;background:#111;border:1px solid #ffce00;border-radius:12px;padding:15px;color:#ffe34d;font-weight:bold;box-shadow:0 0 25px #000}
+
+
+/* angled premium hardware-console finish */
+body{background:radial-gradient(ellipse at 50% 45%,#252016 0%,#090909 58%,#020202 100%);perspective:1200px}
+.app{position:relative;isolation:isolate;transform:rotateX(2deg) rotateZ(-1.15deg) scale(.975);transform-origin:center center;border:1px solid #78601b;border-radius:20px;box-shadow:0 24px 55px #000,0 0 22px #6c3d08,inset 0 1px 0 #8a7b4b; background:linear-gradient(145deg,#191919,#050505 55%,#21180b)}
+.app:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;background:linear-gradient(115deg,rgba(255,224,75,.11),transparent 23%,transparent 76%,rgba(255,80,0,.10));pointer-events:none}
+.main{padding:5px 3px}
+.pad,.top-pad{border-width:3px;outline-width:1px;outline-offset:-6px;box-shadow:0 4px 0 #4b2600,0 0 8px #ff3b00,0 0 15px #ff9b00,inset 0 3px 9px #555,inset 0 -9px 16px #000}
+.pad:before,.top-pad:before{border-color:#777;box-shadow:inset 0 0 18px #000,0 1px 0 #aaa}
+.pad:after{content:"";position:absolute;left:9%;right:9%;top:8%;height:18%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent);pointer-events:none}
+.rail button{transform:skewY(-1deg);border-color:#ad8b28;box-shadow:inset 0 2px 4px #7772,0 3px 0 #211707,0 0 7px #9b6c10}
+.bottom{position:relative;box-shadow:0 5px 0 #38240b,0 0 12px #ff7a00,inset 0 2px 7px #7775,inset 0 -8px 12px #000}
+.brand{transform:skewX(-7deg);text-shadow:2px 2px 0 #111,-1px -1px 0 #aaa,0 0 8px #fff4}
+.lcd-wrap{box-shadow:0 0 0 2px #000,0 0 10px #e2bd24,inset 0 0 12px #5e4c00}
+.controls button,.screen-buttons button{box-shadow:0 3px 0 #292929,inset 0 1px 0 #fff,0 0 5px #000}
+.right{filter:drop-shadow(2px 4px 3px #000)}
+@media(max-width:600px){
+ .app{transform:rotateZ(-1deg) scale(.985);border-radius:13px}
 }
 </style>
 </head>
@@ -117,9 +133,23 @@ const lcdName=document.getElementById("lcdName"), lcdPad=document.getElementById
 function audio(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=volume;master.connect(audioCtx.destination)}if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
 function tone(freq,duration,type="sine",gain=.3,slide=0){const c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,c.currentTime);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),c.currentTime+duration);g.gain.setValueAtTime(gain,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g);g.connect(master);o.start();o.stop(c.currentTime+duration)}
 function noise(duration=.12,gain=.2,filter=5000){const c=audio(),n=Math.floor(c.sampleRate*duration),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="highpass";f.frequency.value=filter;g.gain.setValueAtTime(gain,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);s.connect(f);f.connect(g);g.connect(master);s.start()}
-function play(i){if(!powered)return;audio();const t=audioCtx.currentTime;switch(i%9){case 0:tone(150,.45,"sine",.85,-115);break;case 1:noise(.22,.55,900);tone(185,.12,"triangle",.18,-60);break;case 2:noise(.07,.22,6500);break;case 3:tone(115,.35,"sine",.5,-70);break;case 4:tone(165,.3,"sine",.5,-90);break;case 5:tone(220,.25,"sine",.5,-100);break;case 6:noise(.14,.4,1400);break;case 7:tone(420,.08,"triangle",.3,-180);noise(.05,.12,2500);break;case 8:noise(.8,.42,3200);break}lcdPad.textContent="V4 PAD"+(i+1);lcdName.textContent=names[i];lcdStatus.textContent=kits[kit]+" • PAD "+(i+1);if(recording)events.push({pad:i,time:Date.now()});}
+const kendangSample = new Audio("kendang_20261231_193749.m4a");
+kendangSample.preload = "auto";
+function play(i){
+ if(!powered)return;
+ // Uses the supplied recording as the sound source for each pad.
+ // Each hit restarts the sample so the pad responds immediately.
+ const sample = kendangSample.cloneNode();
+ sample.volume = volume;
+ sample.currentTime = 0;
+ sample.play().catch(()=>{lcdStatus.textContent="SENTUH PAD LAGI UNTUK AKTIFKAN AUDIO"});
+ lcdPad.textContent="V4 PAD"+(i+1);
+ lcdName.textContent=names[i];
+ lcdStatus.textContent=kits[kit]+" • SAMPLE KENDANG • PAD "+(i+1);
+ if(recording)events.push({pad:i,time:Date.now()});
+}
 document.querySelectorAll("[data-pad]").forEach(el=>{const i=+el.dataset.pad;el.addEventListener("pointerdown",e=>{e.preventDefault();el.classList.add("hit");play(i);setTimeout(()=>el.classList.remove("hit"),100)})});
-document.getElementById("volume").addEventListener("input",e=>{volume=e.target.value/100;if(master)master.gain.value=volume;lcdStatus.textContent="MASTER VOLUME "+e.target.value+"%";});
+document.getElementById("volume").addEventListener("input",e=>{volume=e.target.value/100;lcdStatus.textContent="MASTER VOLUME "+e.target.value+"%";});
 document.getElementById("kit").onclick=()=>{kit=(kit+1)%kits.length;lcdName.textContent=kits[kit];lcdStatus.textContent="KIT: "+kits[kit]};
 document.getElementById("rec").onclick=()=>{recording=!recording;if(recording){events=[];lcdStatus.textContent="● RECORDING..."}else{lcdStatus.textContent="REC STOP • "+events.length+" HIT"}document.getElementById("rec").style.background=recording?"linear-gradient(#ff8b6b,#c22)":"linear-gradient(#fff,#aaa 48%,#555)"};
 document.getElementById("setup").onclick=()=>{lcdStatus.textContent="SETUP • VOLUME "+Math.round(volume*100)+"%"};
